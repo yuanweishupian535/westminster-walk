@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23152835'/%3E%3Cpath d='M19 57V23L32 5L45 23V57Z' fill='%23e7c898'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23fff6e7' stroke='%23152835' stroke-width='2'/%3E%3Cpath d='M32 25v7l5 3M26 47v10m6-10v10m6-10v10' stroke='%23152835' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>重返西敏桥 · Westminster</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a21;color:#fff;user-select:none}
+body{font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;--gold:#ebcd95;--ivory:#fff9ee;--line:rgba(237,240,239,.19);--pad:clamp(30px,5vw,100px)}
+button,input{font:inherit;color:inherit;cursor:pointer}button{padding:0;border:0;background:none;transition:background .25s,color .25s,opacity .25s;letter-spacing:.055em}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5;vertical-align:middle;width:20px;height:20px}
+#loading,#welcome,#hud,#pause{position:absolute;inset:0;transition:opacity .47s;pointer-events:none;opacity:0;visibility:hidden}
+body[data-page=loading] #loading,body[data-page=welcome] #welcome,body[data-page=walk]:not(.clean) #hud,body[data-page=pause] #pause{opacity:1;visibility:visible}
+body[data-page=loading] #loading,body[data-page=welcome] #welcome{pointer-events:auto}
+#loading{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 78%,#284253,#12222e 60%,#101b24);z-index:5}
+#loading svg{margin:0 auto 23px;color:var(--gold);width:55px;height:95px;stroke-width:1.2}
+.en{font:12px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.32em;text-transform:uppercase}
+#loading .en{letter-spacing:.48em}
+#loading i{display:block;overflow:hidden;width:188px;height:1px;background:#ffffff29;margin:25px auto}
+#loading i:after{content:"";display:block;height:1px;background:var(--gold);animation:line 1.87s ease-in-out infinite}
+@keyframes line{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#loadtext{font-size:12px;color:#e6e7e7;letter-spacing:.16em;max-width:480px}
+#welcome{background:linear-gradient(to top,#07151ed9 0%,#07151e61 22%,transparent 51%),linear-gradient(21deg,#07121c99,transparent 49%),linear-gradient(#0c25384d,transparent 21%)}
+#top{position:absolute;top:5.7vh;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:15px;align-items:center;text-shadow:0 1px 5px #0004}
+.brand svg{width:29px;height:53px;stroke-width:1.98}
+.brand span{display:block;letter-spacing:.29em;font-size:16px}
+.brand small{display:block;letter-spacing:.17em;margin-top:6px;font:11px Georgia;letter-spacing:.17em}
+.icons{display:flex;gap:12px}
+.round{width:42px;height:42px;border:1px solid #ffffff69;border-radius:50%;background:#132a3a28;backdrop-filter:blur(12px);display:grid;place-content:center}
+.round:hover{background:#ffffff38}
+#intro{position:absolute;left:var(--pad);bottom:8.3vh}
+.overline{display:flex;gap:17px;align-items:center;color:#f9d79d;font-size:clamp(11px,1vw,17px);text-shadow:0 1px 7px #191613a1}
+.overline:before{content:"";height:1px;width:46px;background:currentColor}
+h1{font:normal clamp(46px,min(5.1vw,8.7vh),94px)/1.28 "STSong","SimSun",serif;letter-spacing:.125em;margin:14px -.055em 17px;text-shadow:0 2px 26px #07121c66}
+#intro p{margin:0 0 clamp(26px,4.1vh,46px);font-size:clamp(13px,1.07vw,19px);letter-spacing:.13em;color:#fbf7eeeb}
+.primary{border-radius:50px;background:var(--ivory);display:inline-flex;gap:37px;align-items:center;justify-content:center;min-height:54px;padding:0 26px 0 30px;color:#152632;font-size:15px;letter-spacing:.14em;font-weight:600;box-shadow:0 3px 19px #0001}
+.primary:hover{background:#f4d9a7}.primary svg{width:24px;height:24px;transition:transform .25s}.primary:hover svg{transform:translateX(3px)}
+#hints{position:absolute;bottom:calc(8.3vh + 12px);right:var(--pad);display:flex;align-items:center;gap:25px}
+.hint{display:flex;align-items:center;gap:9px;letter-spacing:.075em;font-size:13px}
+kbd{font:12px/1.15 Arial,sans-serif;min-width:25px;height:25px;display:inline-grid;place-items:center;border-radius:5px;border:1px solid #ffffff70;padding:0 6px;background:#ffffff0a;letter-spacing:.03em;margin:0 1px}
+#hud{font-size:13px;letter-spacing:.08em;text-shadow:0 1px 6px #0007}
+#now,#prompt,#toast{background:#0a18256e;border:1px solid #fff3;backdrop-filter:blur(15px);border-radius:32px;display:flex;align-items:center;gap:12px;padding:10px 18px;transition:opacity .65s}
+#now{position:absolute;left:30px;top:28px}
+#now time{font:16px Georgia;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#now svg{color:#ffdfac;width:18px;height:18px}#now b{height:13px;width:1px;background:#fff5}
+#prompt{position:absolute;right:30px;bottom:26px;gap:19px}
+#prompt kbd{margin-right:7px;height:22px;min-width:22px}
+#toast{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);opacity:0;white-space:nowrap}
+#pause{display:flex;justify-content:flex-end;background:linear-gradient(90deg,transparent 35%,#07101d50);pointer-events:none}
+body[data-page=pause] #pause{pointer-events:auto}
+aside{width:min(437px,100%);height:100%;overflow:auto;background:#0c1c28df;backdrop-filter:blur(33px) saturate(.72);border-left:1px solid #ffffff21;display:flex;flex-direction:column;padding:clamp(20px,4.2vh,50px) clamp(25px,3vw,43px);box-shadow:-15px 0 81px #0002;scrollbar-width:thin;scrollbar-color:#d5c6a7 transparent}
+.asideTop,header,.split,label{display:flex;align-items:center;justify-content:space-between}
+aside .en{font-size:10px;color:var(--gold)}
+aside h2{font:normal 30px/1.2 "SimSun",serif;letter-spacing:.13em;margin:7px 0 0}
+aside .round{width:35px;height:35px;border-color:#fff3}
+aside .round svg{width:17px}
+#groups{display:grid;gap:clamp(10px,1.65vh,19px);margin:clamp(18px,3vh,36px) 0}
+header{margin-bottom:7px;color:#efefefdc;font-size:13px;letter-spacing:.11em}header span{font:12px Georgia;color:#f6d7a1}
+header kbd{min-width:20px;height:19px;color:#ffffffad;font-size:10px;border-color:#fff3}
+.choices{display:flex;gap:4px;border:1px solid #ffffff1f;background:#0002;padding:3px;border-radius:10px}
+.choices button{flex:1;min-height:34px;font-size:13px;color:#d9dfe2;border-radius:7px}
+.choices button:hover{background:#ffffff12}
+.choices button[aria-pressed=true]{background:#f2deba;color:#19232a;font-weight:600}
+.options{padding:17px 0;border-block:1px solid var(--line);display:grid;gap:14px}
+label{gap:14px;color:#eee;font-size:13px;letter-spacing:.08em}
+label output{width:36px;text-align:right;color:#f4d29c;font:14px Georgia}
+input[type=range]{width:46%;margin-left:auto;accent-color:#edd4a6;height:4px}
+#controls{display:grid;grid-template-columns:1fr 1fr;row-gap:11px;column-gap:10px;margin:22px 0;color:#d4dce1}
+#controls .hint{font-size:12px}
+#controls kbd{font-size:11px;height:22px;border-color:#ffffff45}
+#resumeRow{margin-top:auto;display:flex;flex-direction:column;gap:13px}
+#resume{width:100%;min-height:47px;font-size:14px}
+.subbtn{font-size:12px;color:#dcdedf;display:flex;align-items:center;gap:7px;padding:4px 0}
+.subbtn svg{width:16px;height:16px}.subbtn:hover{color:var(--gold)}
+@media(max-width:875px){#hints{display:none}#intro{bottom:7vh}#prompt{font-size:11px;gap:10px;right:12px;bottom:14px}#now{left:12px;top:14px}}
+@media(max-height:700px){#intro p{margin-bottom:18px}h1{font-size:44px;margin-block:8px}.primary{min-height:45px}aside{padding-block:16px}#controls{margin:14px 0}#groups{gap:8px;margin:13px 0}.options{padding:13px 0}aside h2{font-size:24px}.choices button{min-height:28px}}
+</style>
+</head>
+<body data-page="loading">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="ben" viewBox="0 0 50 94">
+ <path d="M8 90h34M12 89V55h26v34M10 55V25h30v30M7 25h36M10 23l7-10h16l7 10M18 13V9h14v4M20 9l5-8 5 8M8 58h34M17 63v22m5-22v22m6-22v22m5-22v22"/>
+ <circle cx="25" cy="40" r="11.7"/><path d="M25 32v8l6 3M5 93h40"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 9M3 4v6h6"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path d="M5 15a4 4 0 0 1 1-8 6 6 0 0 1 11.5 2A3 3 0 0 1 19 15H5M7 18l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+<symbol id="fog" viewBox="0 0 24 24"><path d="M3 8h18M7 4h9M2 12h14m3 0h3M5 16h16M3 20h10"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10m0-10L3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-.7-4m9.4 14-.7-4 4-1M4 14l4 1-.7 4m9.4-14-.7 4 4 1"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="西敏桥三维漫步"></canvas>
+<div id="loading"><svg><use href="#ben"/></svg><div class="en">Westminster</div><i></i><div id="loadtext">正在载入伦敦的夏日晴空</div></div>
+<section id="welcome">
+ <div id="top"><div class="brand"><svg><use href="#ben"/></svg><div><span class="en">London</span><small>51°30′ N &nbsp; 0°07′ W</small></div></div>
+ <div class="icons"><button class="round" id="audioButton" title="切换声音" aria-label="切换声音"><svg><use href="#sound"/></svg></button><button class="round fullscreen" title="切换全屏" aria-label="切换全屏"><svg><use href="#full"/></svg></button></div></div>
+ <div id="intro"><div class="en overline">Westminster Bridge</div><h1>重返西敏桥</h1>
+ <p>夏日正午，沿着雾中的西敏桥走向大本钟。</p>
+ <button class="primary" id="start">开始漫步<svg><use href="#arrow"/></svg></button></div>
+ <div id="hints"><div class="hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> 行走</div><div class="hint"><svg><use href="#mouse"/></svg> 环顾四周</div><div class="hint"><kbd>Esc</kbd> 设置</div></div>
+</section>
+<section id="hud">
+ <div id="now"><svg><use href="#fog"/></svg><time>12:00</time><b></b><span id="season">夏季</span><span id="weather">大雾</span></div>
+ <div id="prompt"><span><kbd>T</kbd>时间</span><span><kbd>R</kbd>天气</span><span><kbd>G</kbd>季节</span><span><kbd>H</kbd>隐藏</span><span><kbd>Esc</kbd>设置</span></div>
+ <div id="toast" role="status"></div>
+</section>
+<section id="pause">
+<aside>
+ <div class="asideTop"><div><div class="en">Westminster</div><h2>漫步设置</h2></div><button class="round" id="close" aria-label="关闭设置"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <div id="groups"></div>
+ <div class="options">
+ <label>环境音量<input id="volume" type="range" min="0" max="100" value="58"><output>58%</output></label>
+ <label>鼠标灵敏度<input id="sensitivity" type="range" min="15" max="195" value="85"><output>85%</output></label>
+ </div>
+ <div id="controls"><div class="hint"><kbd>W A S D</kbd>行走</div><div class="hint"><kbd>Shift</kbd>加速行走</div><div class="hint"><kbd>滚轮</kbd>调整视野</div><div class="hint"><kbd>H</kbd>隐藏界面</div><div class="hint"><kbd>鼠标</kbd>环顾四周</div><div class="hint"><kbd>Esc</kbd>打开设置</div></div>
+ <div id="resumeRow"><div class="split"><button class="subbtn" id="home"><svg><use href="#reset"/></svg>回到桥头</button><button class="subbtn fullscreen"><svg><use href="#full"/></svg>切换全屏</button></div>
+ <button id="resume" class="primary">继续漫步<svg><use href="#arrow"/></svg></button></div>
+</aside>
+</section>
+<script>
+function failed(e){let txt=document.getElementById('loadtext');if(document.body.dataset.page==='loading'){txt.innerText='暂时无法进入。请用开启硬件加速的新版 Chrome 或 Edge 打开。';console.error(String(e.message||e.reason||e).slice(0,300))}}
+window.addEventListener('error',failed);window.addEventListener('unhandledrejection',failed)
+</script>
+<!--GAME-->
+</body></html>

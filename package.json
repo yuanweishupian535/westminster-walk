@@ -1,0 +1,15 @@
+{
+  "name": "westminster-walk",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build/build.cjs",
+    "build:windows": "node build/build.cjs --windows"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

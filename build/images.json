@@ -1,0 +1,46 @@
+{
+  "day": [
+    "assets/day-27961eeb1146.jpg",
+    590783
+  ],
+  "sunset": [
+    "assets/sunset-cbe4f3c4e862.jpg",
+    420480
+  ],
+  "night": [
+    "assets/night-11a4fe151e01.jpg",
+    1444410
+  ],
+  "grey": [
+    "assets/grey-19eabe75bf9a.jpg",
+    385862
+  ],
+  "micro": [
+    "assets/micro-11274cb7a708.jpg",
+    1059472
+  ],
+  "path": [
+    "assets/path-573a6fb3074a.jpg",
+    3069579
+  ],
+  "noise": [
+    "assets/noise-48d2319c7a0d.png",
+    573280
+  ],
+  "snow": [
+    "assets/snow-e46e6bc018d9.jpg",
+    721031
+  ],
+  "occluder": [
+    "assets/occlusion-7186340d139e.bin",
+    108431
+  ],
+  "visibility": [
+    "assets/visibility-283fc19af9d7.bin",
+    1729047
+  ],
+  "pbr": [
+    "assets/materials-023c908c9c3c.bin",
+    12496211
+  ]
+}

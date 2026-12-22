@@ -1,0 +1,113 @@
+#rotate,#touchRail,#touchHelp,#gpuToggle,#landHint{display:none}
+#loading i{width:min(260px,68vw);height:3px;margin:20px auto 14px;border-radius:6px}
+#loading i:after{display:none}
+#meter{display:block;height:100%;background:#e7cb95;transform-origin:left;transform:scaleX(.02);transition:transform .25s ease}
+#percent{display:block;font:16px/1.4 Georgia;color:#f4d6a1;margin-top:6px;font-variant-numeric:tabular-nums}
+#retry{margin:20px auto 0;min-height:44px;padding:0 20px;border:1px solid #fff8;border-radius:30px}
+#loadtext{font-size:14px;max-width:min(450px,86vw);letter-spacing:.06em}
+#gpuPanel{overflow-wrap:anywhere}
+html.touch{--bt: max(10px,env(safe-area-inset-top));--br:max(16px,calc(env(safe-area-inset-right) + 10px));--bl:max(16px,calc(env(safe-area-inset-left) + 10px));--bb:max(12px,calc(env(safe-area-inset-bottom) + 7px));--joy:clamp(96px,26vh,138px)}
+.touch,.touch body{overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}
+.touch body{height:100%;height:100dvh;width:100%;font-size:16px}
+.touch button{touch-action:manipulation}
+.touch #top{left:var(--bl);right:var(--br);top:var(--bt)}
+.touch .round,.touch aside .round{width:44px;height:44px;background:#0d223980;backdrop-filter:none}
+.touch #intro{left:calc(var(--bl) + 12px);bottom:calc(var(--bb) + 12px)}
+.touch #intro p{font-size:14px;margin-bottom:20px}
+.touch #intro h1{font-size:clamp(36px,7vw,56px);margin:10px 0 9px}
+.touch .primary{min-height:48px;font-size:16px}
+.touch .primary svg,.touch #hints,.touch #controls,.touch #prompt,.touch #now{display:none}
+.touch #landHint{display:block;position:absolute;bottom:calc(var(--bb) + 24px);right:calc(var(--br) + 9px);font-size:14px;letter-spacing:.08em;color:#fff6e1;text-shadow:0 2px 4px #071019}
+.touch #toast{font-size:14px;bottom:calc(var(--bb) + 6px);max-width:66vw;white-space:normal;text-align:center;line-height:1.3}
+.touch body[data-page=walk] #touchRail{display:block;position:absolute;inset:0;pointer-events:none;touch-action:none}
+.actions,#touchMenu{position:absolute;top:var(--bt);display:flex;align-items:center;gap:8px}
+.actions{left:var(--bl);gap:0}
+#touchMenu{right:var(--br)}
+#touchRail button,.actions{pointer-events:auto;display:flex;justify-content:center;align-items:center;border-radius:32px;min-width:46px;height:46px;touch-action:none;color:#fff9ef;gap:7px;font-size:15px;box-shadow:inset 0 0 0 1px #fff4,0 2px 12px #13223320;background:rgba(11,28,41,.77)}
+#touchRail .actions{gap:0}
+#touchRail .actions button{padding:0 16px;min-width:76px;background:transparent;box-shadow:none;position:relative;font-variant-numeric:tabular-nums}
+#touchRail .actions button+button:before{content:'';position:absolute;left:0;height:16px;width:1px;background:#fff4}
+#touchRail button:active,#touchRail .actions button:active{background:#936732ba}
+#touchRail .actions svg{width:18px;height:18px;color:#f5d7a0;stroke-width:1.8}
+#touchRail #mTime span{font:17px Georgia;font-variant-numeric:tabular-nums}
+#stick,#lookHint{position:absolute;width:var(--joy);height:var(--joy);bottom:calc(var(--bb) + 14px);border-radius:50%;display:grid;place-items:center;pointer-events:none}
+#stick{left:calc(var(--bl) + 22px);background:radial-gradient(transparent 40%,#11253660);border:1.5px solid #fff9;box-shadow:inset 0 0 0 4px #0b1d3030,0 2px 14px #0b182737}
+#stick:before,#stick:after{content:'';position:absolute;background:#fff6;width:1px;height:86%;clip-path:polygon(0 0,100% 0,100% 7%,0 7%,0 93%,100% 93%,100% 100%,0 100%)}
+#stick:after{transform:rotate(90deg)}
+#thumb{border-radius:50%;background:#fff5dcbd;box-shadow:0 2px 12px #0d182755,inset 0 0 0 1.4px #fffffff2;width:42%;height:42%}
+#stick.held #thumb{background:#f4d9a4ed}
+#lookHint{right:calc(var(--br) + 24px);display:flex;flex-direction:column;justify-content:center;color:#fff;font-size:14px;text-shadow:0 1px 6px #000;transition:opacity .7s;background:radial-gradient(#0c192955,transparent 72%)}
+#lookHint svg{width:48px;height:30px;margin-bottom:4px;filter:drop-shadow(0 1px 4px #1528348a)}
+#slash,.clean #stick,.clean .actions,.clean #lookHint,.clean #mPause{display:none!important}
+.clean #hideTouch #slash{display:block!important}
+.clean #touchRail #hideTouch{opacity:.38}
+.touch #pause{z-index:8}
+.touch #pause aside{width:min(100%,520px);background:#102331f7;padding:var(--bt) var(--br) var(--bb) var(--bl);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;backdrop-filter:none;gap:12px}
+.touch .asideTop h2{font-size:25px;margin:0;letter-spacing:.08em}
+.touch .asideTop .en,.touch header kbd{display:none}
+.touch #groups{gap:11px;margin:0}
+.touch #groups header{font-size:14px;margin-bottom:4px}
+.touch #drawSize{font-size:14px}
+.touch .choices{border-radius:13px;padding:2px}
+.touch .choices button{font-size:15px;min-height:44px;min-width:50px;border-radius:10px}
+.touch .options{gap:0;padding:5px 0}
+.touch .options label,.touch .options input{font-size:14px;height:44px;touch-action:pan-y}
+.touch .options input{width:44%}
+.touch .options output{width:46px;white-space:nowrap}
+.touch .options label{white-space:nowrap}
+.touch #touchHelp{letter-spacing:.02em}
+.touch .subbtn{display:flex;min-height:44px;font-size:14px;justify-content:center;gap:6px}
+.touch #touchHelp{display:block;font-size:14px;line-height:1.65;color:#ced9de;margin:0}
+.touch #gpuToggle{display:flex}
+.touch #gpuToggle[aria-pressed=true]{color:var(--gold)}
+.touch #resumeRow{gap:5px;margin-top:0}
+.touch #resumeRow .split{gap:8px;flex-wrap:wrap}
+.touch #gpuPanel{font-size:13px!important;max-width:min(50vw,380px)!important;top:calc(var(--bt) + 51px)!important;left:var(--bl)!important;padding:7px 10px!important}
+.touch body[data-page=pause] #gpuPanel,.touch #gpuKey{display:none}
+.touch #gpuToggle[aria-pressed=true]:after{content:' ✓'}
+.no-full .fullscreen{display:none!important}
+@media(orientation:landscape) and (max-height:565px){
+ .touch .brand svg{width:24px;height:42px}
+ .touch .brand span{font-size:14px}
+ .touch #intro{bottom:calc(var(--bb) + 2px);left:var(--bl)}
+ .touch #intro h1{font-size:clamp(30px,11.5vh,46px);margin:6px 0}
+ .touch #intro p{margin-bottom:14px}
+ .touch #landHint{bottom:calc(var(--bb) + 15px);right:var(--br)}
+ .touch #pause aside{display:grid;grid-template-columns:minmax(248px,1.1fr) minmax(215px,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(15px,4vw,48px);row-gap:6px;width:100%;padding-top:var(--bt);align-content:start;align-items:center}
+ .touch .asideTop{grid-column:1/-1}
+ .touch #groups{grid-area:2/1/4/2;align-self:center;gap:6px}
+ .touch #groups>div{display:grid;grid-template-columns:42px 1fr;align-items:center}
+ .touch #groups>div header{margin:0}
+ .touch #drawSize{position:absolute;top:calc(var(--bt) + 14px);right:calc(var(--br) + 64px);font-size:14px}
+ .touch .options{grid-area:2/2;border-top:none;align-self:start}
+ .touch #touchHelp{display:none}
+ .touch #resumeRow{grid-area:3/2}
+ .touch #resumeRow .split{gap:1px}
+ .touch .choices{gap:1px}
+ .touch .choices button{min-width:0;font-size:14px}
+ .touch .options label{gap:6px}
+ .touch #gpuToggle{font-size:14px}
+}
+@media(max-height:350px){
+ .touch #intro p,.touch #intro .overline,.touch .brand small{display:none}
+ .touch #intro h1{margin-bottom:15px}
+ .touch #pause aside{column-gap:14px;row-gap:2px}
+ .touch #groups{gap:3px}
+ .touch #loading svg{height:57px}
+}
+@media(max-width:690px){
+ #touchRail .actions button{padding:0 10px;min-width:64px}
+ .touch #resumeRow .fullscreen{display:none}
+ .touch #landHint{font-size:13px}
+ .touch #intro p{letter-spacing:.03em}
+}
+@media(orientation:portrait){
+ .touch #rotate{position:fixed;inset:0;background:radial-gradient(ellipse at center bottom,#274656,#0b1a25 90%);z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+ .touch #rotate svg{width:80px;height:80px;color:var(--gold)}
+ .touch #rotate strong{font:normal 28px/1.5 STSong,serif;letter-spacing:.11em;margin:15px 0 8px}
+ .touch #rotate span{color:var(--ivory);font-size:16px}
+ .touch #rotate small{color:#b2c1cb;margin-top:16px;line-height:1.7;font-size:14px}
+ .touch body[data-page=loading] #rotate,.touch body[data-page=loading] #gpuPanel{display:none}
+}
+@media(prefers-reduced-motion:reduce){#meter,#lookHint{transition:none}}
+

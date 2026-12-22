@@ -1,0 +1,4 @@
+node_modules/
+dist/
+windows/game/
+.DS_Store
